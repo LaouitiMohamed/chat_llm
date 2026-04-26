@@ -166,10 +166,7 @@ const PROVIDERS = {
     id: 'lm_studio',
     name: 'LM Studio',
     baseUrls: parseBaseUrls(process.env.LM_STUDIO_URLS || process.env.LM_STUDIO_URL, [
-      'http://192.168.1.13:1234',
-      'http://host.docker.internal:1234',
-      'http://127.0.0.1:1234',
-      'http://localhost:1234'
+      'http://192.168.1.13:1234'
     ]),
     modelsPath: '/v1/models',
     chatPath: '/v1/chat/completions',
@@ -179,10 +176,7 @@ const PROVIDERS = {
     id: 'ollama',
     name: 'Ollama',
     baseUrls: parseBaseUrls(process.env.OLLAMA_URLS || process.env.OLLAMA_URL, [
-      'http://172.17.0.1:11434',
-      'http://host.docker.internal:11434',
-      'http://127.0.0.1:11434',
-      'http://localhost:11434'
+      'http://192.168.1.210:11434'
     ]),
     modelsPath: '/api/tags',
     chatPath: '/api/generate',

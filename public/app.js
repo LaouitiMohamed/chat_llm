@@ -117,6 +117,8 @@ async function loadHealth() {
   } else {
     setStatus('Aucun modèle détecté', false);
   }
+
+  populateModelSelect();
 }
 
 async function loadModels() {

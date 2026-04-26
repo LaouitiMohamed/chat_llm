@@ -1,6 +1,6 @@
 # Chatbot LLM Local avec Docker
 
-Application de chatbot web conteneurisee avec Docker, connectee a un modele de langage local (LLM) execute sur votre machine (exemples: Ollama ou LM Studio).
+Application de chatbot web conteneurisee avec Docker, connectee a des modeles de langage locaux (LLM) executes sur votre machine via LM Studio et Ollama.
 
 Ce projet fournit une base claire et reutilisable pour tester des conversations avec un LLM local, sans dependre d'un fournisseur cloud.
 
@@ -63,8 +63,9 @@ Prerequis:
 
 - Docker
 - Docker Compose
-- Un moteur LLM local installe et operationnel (ex: Ollama)
-- Au moins un modele present dans votre moteur local
+- LM Studio installe et operationnel sur `192.168.1.13:1234`
+- Ollama installe et operationnel sur `192.168.1.210:11434`
+- Au moins un modele present dans chaque moteur que vous voulez afficher
 
 Etapes:
 
@@ -106,8 +107,8 @@ Bonnes pratiques:
 
 ## Guide d'utilisation
 
-1. Lancer votre moteur LLM local (ex: Ollama).
-2. Verifier que le modele souhaite est disponible localement.
+1. Lancer LM Studio et Ollama.
+2. Verifier que les modeles souhaites sont disponibles dans chaque moteur.
 3. Lancer les conteneurs avec Docker Compose.
 4. Ouvrir l'application dans votre navigateur.
 5. Envoyer une question dans le chat.
@@ -130,7 +131,7 @@ Bonnes pratiques:
 - HTML/CSS/JavaScript
 - Docker
 - Docker Compose
-- Ollama ou LM Studio (installe et configure localement par l'utilisateur)
+- LM Studio et Ollama (configures localement par l'utilisateur)
 
 ## Licence
 
