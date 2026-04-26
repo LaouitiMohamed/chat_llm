@@ -1,0 +1,16 @@
+services:
+  chatbot:
+    build:
+      context: .
+    image: chatbot-llm:latest
+    container_name: chatbot-llm
+    ports:
+      - "3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      LM_STUDIO_URLS: "http://host.docker.internal:1234,http://127.0.0.1:1234"
+      OLLAMA_URLS: "http://host.docker.internal:11434,http://127.0.0.1:11434"
+    restart: unless-stopped

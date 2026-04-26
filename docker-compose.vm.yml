@@ -1,0 +1,15 @@
+services:
+  chat_llm:
+    image: mohamed067/chat_llm:latest
+    container_name: chat_llm
+    ports:
+      - "4000:5000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      HOST: "0.0.0.0"
+      LM_STUDIO_URLS: "http://host.docker.internal:1234"
+      OLLAMA_URLS: "http://192.168.1.210:11434"
+    restart: unless-stopped

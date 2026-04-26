@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBot Intelligent</title>
+    <meta name="description" content="Interface de chat multi-modèle pour LM Studio et Ollama">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">◧</div>
+                <div>
+                    <h1>Conversations</h1>
+                    <p>Historique local</p>
+                </div>
+            </div>
+
+            <button class="new-chat-button" id="newChatBtn" type="button">+ Nouvelle conversation</button>
+
+            <div class="conversation-list" id="conversationList"></div>
+
+            <div class="sidebar-footer">
+                <div class="status-row">
+                    <span class="status-dot" id="globalStatusDot"></span>
+                    <span id="globalStatusText">Connexion en cours</span>
+                </div>
+                <div class="mini-note" id="providerSummary">Chargement des modèles...</div>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="hero-copy">
+                    <div class="hero-kicker">🤖 Multi-Model Local LLM Chat</div>
+                    <h2>ChatBot Intelligent</h2>
+                </div>
+
+                <div class="header-chips">
+                    <div class="chip chip-models" id="modelsChip">0 modèles</div>
+                    <div class="chip chip-system" id="systemChip">Système</div>
+                </div>
+            </header>
+
+            <section class="model-strip">
+                <div class="source-toggle" aria-label="Filtrer les modèles">
+                    <button type="button" class="source-button active" id="sourceAllBtn" title="Tous les modèles">◎</button>
+                    <button type="button" class="source-button" id="sourceLocalBtn" title="Modèles locaux LM Studio">⦿ Local</button>
+                    <button type="button" class="source-button" id="sourceVmBtn" title="Modèles VM Ollama">☁ VM</button>
+                </div>
+                <label for="modelSelect" class="model-label">Modèle:</label>
+                <select id="modelSelect" class="model-select"></select>
+                <div class="model-meta" id="modelMeta">Sélectionnez un modèle disponible</div>
+            </section>
+
+            <section class="chat-panel">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-badge">👋 Bienvenue dans ChatBot Intelligent!</div>
+                    <h3>Sélectionnez un modèle et commencez à converser.</h3>
+                    <p>Modèles disponibles: <span id="welcomeModels">chargement...</span></p>
+                </div>
+
+                <div class="message-stream" id="messageStream"></div>
+            </section>
+
+            <section class="composer-bar">
+                <form id="chatForm" class="composer-form">
+                    <textarea id="messageInput" rows="2" placeholder="Tapez votre message..." class="message-input"></textarea>
+                    <button type="submit" class="send-button" id="sendButton">✉ Envoyer</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="errorModal" aria-hidden="true">
+        <div class="modal-card">
+            <h3>Erreur de connexion</h3>
+            <p id="errorText">Impossible de joindre le serveur local.</p>
+            <button type="button" id="closeErrorBtn" class="modal-close">Fermer</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
